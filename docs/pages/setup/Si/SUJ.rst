@@ -94,9 +94,32 @@ On the top view, you can find the "Z-AXIS" connector. Make sure you
 squeeze the tab to unplug it.  Keep that cable aside. It will be
 connected to the dSIB-Z-Si.
 
-On the front view, you can see 4 RACs, i.e., one per active arm. Their cables
-are labeled SJA2, SJX, SJC and SJA1.  They will need to be
-plugged into the dSIB for the PSM2, PSM3, ECM and PSM1 respectively.
+On the front view, you can see 4 RACs, i.e., one per active arm.  The
+RAC enclosures themselves are not labeled with the arm names; instead,
+look for the RAC numbers on the cart mounting bracket/harnesses and the
+small white sleeve labels (``SJA-1``, ``SJA-2``, ``SJC``, and ``SJX``)
+on the cable bundles coming out of the patient cart column.  Ordered
+left-to-right in the front view above, the mapping to each arm's dSIB
+is:
+
+.. csv-table:: Si patient cart RAC and column cable mapping
+   :name: si-suj-rac-mapping-table
+   :header: "Front View (Left to Right)", "Original RAC", "Column Cable Label", "dVRK Arm / dSIB"
+   :align: center
+
+   "Far left", "``RAC2``", "``SJA-2``", "**PSM2**"
+   "Inner left", "``RAC4``", "``SJX``", "**PSM3**"
+   "Inner right", "``RAC3``", "``SJC``", "**ECM**"
+   "Far right", "``RAC1``", "``SJA-1``", "**PSM1**"
+
+.. note::
+
+   The RAC numbering for ``RAC3`` and ``RAC4`` is counter-intuitive:
+   ``RAC3`` (``SJC``) corresponds to the **ECM** (camera arm) and
+   ``RAC4`` (``SJX``) corresponds to **PSM3**, not the other way around.
+   This comes from Intuitive's Si-e configuration, which only had two
+   PSMs (``SJA-1``, ``SJA-2``) and an ECM (``SJC``), making the third
+   PSM an extra arm (``SJX``).
 
 See next section for the :ref:`dSIB<dsib-si-setup>` descriptions.
 
@@ -119,7 +142,19 @@ The upper "FireWire" cable (J10) and the bottom cable (J13) plugged into each RA
    :width: 300
    :align: center
 
-   SUJ Si active arm bundle
+   SUJ Si active arm bundle cable label ("SJA-2" for PSM2)
+
+.. figure:: /images/Si/Si-SUJ-conversion-cable-label-SJC.jpg
+   :width: 300
+   :align: center
+
+   SUJ Si cable label "SJC" (ECM)
+
+.. figure:: /images/Si/Si-SUJ-conversion-cable-label-SJX.jpg
+   :width: 300
+   :align: center
+
+   SUJ Si cable label "SJX" (PSM3)
 
 .. caution::
 
