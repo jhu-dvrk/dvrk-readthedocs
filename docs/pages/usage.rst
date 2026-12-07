@@ -32,6 +32,10 @@ Newton, and an OpenXR headset and controllers with PyBullet.
      - Headset and tracked controllers
      - Physical PSMs and ECM
      - Endoscope to the headset
+   * - :ref:`Physical and OpenXR consoles <usage-openxr-dual-console>`
+     - Physical MTMs, pedals, head sensor; OpenXR headset and controllers
+     - Physical Classic PSMs and ECM
+     - Endoscope to both HRSV and the headset
    * - :ref:`Force Dimension with Isaac Sim <usage-force-dimension-isaac>`
      - Haptic masters and joystick pedals
      - Simulated PSMs and ECM

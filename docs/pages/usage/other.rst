@@ -307,3 +307,121 @@ Sources: `Classic launch
 <https://github.com/dvrk-config/dvrk_config_jhu/blob/main/launch/openxr_davinci_si.launch.py>`_,
 and `Si configuration
 <https://github.com/dvrk-config/dvrk_config_jhu/tree/main/jhu-daVinci-Si/open-xr>`_.
+
+.. _usage-openxr-dual-console:
+
+Physical and OpenXR consoles on the JHU da Vinci
+################################################
+
+The ``jhu-daVinci/open-xr-da-vinci`` profile runs both the physical Classic
+surgeon console and an OpenXR headset console in a single ``dvrk_system``
+process sharing the real SUJ, ECM, PSM1, and PSM2. A single DeckLink stereo
+capture feeds two independent alignment, color-adjustment, and overlay branches
+so each operator sees overlays from their own console namespace.
+
+.. figure:: /images/usage/openxr-davinci-dual-console.svg
+   :width: 100%
+   :align: center
+   :alt: Physical MTMs and patient-cart IO share dvrk_system with sawOpenXR and two dVRK console instances. One stereo_source feeds parallel HRSV and OpenXR stereo_alignment and stereo_display branches, with optional previews and operator controls in control_panel.
+
+   One ``dvrk_system`` hosts both ``console`` and ``console_openxr`` over the
+   same patient arms, while one ``stereo_source`` feeds parallel HRSV and
+   OpenXR video branches.
+
+Launch and console handover
+***************************
+
+Add ``sawOpenXR`` as in :ref:`OpenXR with a real patient cart
+<usage-openxr-real>`, build and source the workspace, connect the OpenXR
+runtime, and complete the :ref:`real-robot startup checks <usage-real>`. Then
+launch the robot and both video branches:
+
+.. code-block:: bash
+
+   source install/setup.bash
+   ros2 launch dvrk_config_jhu openxr_davinci_dual_console.launch.py
+
+Pass ``robot:=false`` to start only the dual-branch video pipeline, or
+``config_dir:=/path/to/open-xr-da-vinci`` to override the profile directory.
+Because the launch owns both DeckLink SDI inputs, stop any existing da Vinci or
+OpenXR video capture launch before starting it. Use the physical viewer's
+Display Outputs controls to place the left and right windows on the
+corresponding HRSV monitors.
+
+Both consoles pair the right hand with PSM1, the left hand with PSM2, and both
+hands with ECM:
+
+* ``console`` uses the physical ``MTMR`` and ``MTML``, foot pedals, ISI head
+  sensor (``PEDALS_ISI_HEAD_SENSOR``), HRSV display, and ISI endoscope focus
+  controller wiring.
+* ``console_openxr`` uses the Quest controllers through ``sawOpenXR`` as
+  generic masters ``MTMRXR`` and ``MTMLXR``, with ``COMPONENTS`` console inputs
+  and non-haptic teleoperation settings (``scale: 0.2``, MTM alignment and
+  workspace checks disabled).
+
+The physical ``console`` pairings for PSM1, PSM2, and ECM are selected at
+startup. To hand over control between operators, disable teleoperation on the
+outgoing console in the dVRK system GUI (or ``dvrk_console control_panel``),
+select the two PSM teleops and the ECM teleop on the incoming console, and
+enable teleoperation there. Selecting the incoming pairings automatically
+unselects the conflicting pairings on the other console.
+
+IO and dual-branch video
+************************
+
+**IO:** a single FireWire port (``IO1``, ``fw``) connects ``sawRobotIO1394``
+and ``mtsPID`` to the Classic SUJ, ECM, PSM1, PSM2, physical MTML/MTMR, foot
+pedals, head sensor, and focus controller.
+
+**Video:** the shared ``../stereo_source.json`` captures DeckLink SDI devices 0
+and 1 once into ``@dvrk:stereo_source:stereo``. Two parallel branches consume
+that side-by-side stream:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Console
+     - Alignment and color calibration
+     - Display output and ROS namespace
+   * - Physical (``console``)
+     - ``stereo_alignment.json`` + ``stereo_color_adjustment.json`` → ``@dvrk:stereo_alignment:stereo``
+     - ``stereo_display.json`` → ``separate`` HRSV eye windows, overlays from ``/console``
+   * - OpenXR (``console_openxr``)
+     - ``stereo_alignment_openxr.json`` + ``stereo_color_adjustment_openxr.json`` → ``@dvrk:stereo_alignment:openxr``
+     - ``stereo_display_openxr.json`` → ``headless`` sink at ``@dvrk:stereo_display:openxr-overlay``, overlays from ``/console_openxr``
+
+``../open-xr/sawOpenXR-dvrk-socket.json`` connects ``sawOpenXR`` to
+``@dvrk:stereo_display:openxr-overlay`` through ``videoscale ! videoconvert``.
+To add an external picture-in-picture feed (such as 3D Slicer), copy the
+``pip_gst_inputs`` block into ``stereo_display.json`` and start its GStreamer
+producer before launching.
+
+Configuration files
+*******************
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - File in ``jhu-daVinci/open-xr-da-vinci``
+     - Role
+   * - ``system-OpenXR-daVinci-DualConsole.json``
+     - Real Classic arm serials, SUJ, physical MTMs, ``sawOpenXR`` generic masters ``MTMLXR``/``MTMRXR``, and both console definitions.
+   * - ``../stereo_source.json``
+     - Shared DeckLink SDI capture for devices 0 and 1 (``@dvrk:stereo_source:stereo``).
+   * - ``stereo_alignment.json`` and ``stereo_color_adjustment.json``
+     - Eye alignment, crop, and per-eye color calibration for the physical HRSV branch.
+   * - ``stereo_alignment_openxr.json`` and ``stereo_color_adjustment_openxr.json``
+     - Eye alignment, crop, per-eye color calibration, and ``@dvrk:stereo_alignment:openxr`` output socket for the OpenXR branch.
+   * - ``stereo_display.json``
+     - HRSV ``separate`` eye windows and ``/console`` status overlay.
+   * - ``stereo_display_openxr.json``
+     - Headless ``@dvrk:stereo_display:openxr-overlay`` output and ``/console_openxr`` status overlay.
+   * - ``../open-xr/sawOpenXR-dvrk-socket.json``
+     - Connects ``sawOpenXR`` to the composited OpenXR overlay socket.
+
+Sources: `Dual-console launch
+<https://github.com/dvrk-config/dvrk_config_jhu/blob/main/launch/openxr_davinci_dual_console.launch.py>`_
+and `Dual-console configuration
+<https://github.com/dvrk-config/dvrk_config_jhu/tree/main/jhu-daVinci/open-xr-da-vinci>`_.

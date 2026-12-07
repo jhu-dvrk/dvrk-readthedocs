@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1729pt" height="837pt" viewBox="0.00 0.00 1729.00 837.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 819)">
+<title>openxr_davinci_dual_console</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-819 1711,-819 1711,18 -18,18" />
+<text text-anchor="middle" x="846.5" y="-784.2" font-family="Arial,Helvetica,sans-serif" font-size="16.00">JHU da Vinci with physical and OpenXR consoles</text>
+<g id="clust1" class="cluster">
+<title>cluster_control</title>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_system</title>
+<path fill="white" stroke="#94a3b8" d="M28,-158C28,-158 703,-158 703,-158 709,-158 715,-164 715,-170 715,-170 715,-513 715,-513 715,-519 709,-525 703,-525 703,-525 28,-525 28,-525 22,-525 16,-519 16,-513 16,-513 16,-170 16,-170 16,-164 22,-158 28,-158" />
+<text text-anchor="middle" x="365.5" y="-508.2" font-family="Arial,Helvetica,sans-serif" font-size="16.00">dvrk_robot::dvrk_system</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_video</title>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_panel</title>
+</g>
+
+<g id="node1" class="node">
+<title>hardware</title>
+<path fill="#fff7ed" stroke="#64748b" d="M239,-759C239,-759 31,-759 31,-759 25,-759 19,-753 19,-747 19,-747 19,-727 19,-727 19,-721 25,-715 31,-715 31,-715 239,-715 239,-715 245,-715 251,-721 251,-727 251,-727 251,-747 251,-747 251,-753 245,-759 239,-759" />
+<text text-anchor="middle" x="135" y="-740.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Physical MTMs, patient cart, controllers</text>
+<text text-anchor="middle" x="135" y="-727.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Pedals, head sensor, focus controller</text>
+</g>
+
+<g id="node2" class="node">
+<title>headset</title>
+<path fill="#faf5ff" stroke="#64748b" d="M679.5,-759C679.5,-759 518.5,-759 518.5,-759 512.5,-759 506.5,-753 506.5,-747 506.5,-747 506.5,-727 506.5,-727 506.5,-721 512.5,-715 518.5,-715 518.5,-715 679.5,-715 679.5,-715 685.5,-715 691.5,-721 691.5,-727 691.5,-727 691.5,-747 691.5,-747 691.5,-753 685.5,-759 679.5,-759" />
+<text text-anchor="middle" x="599" y="-740.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">OpenXR headset + controllers</text>
+<text text-anchor="middle" x="599" y="-727.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Runtime (for example WiVRn)</text>
+</g>
+
+
+<g id="node3" class="node">
+<title>arms</title>
+<path fill="#eff6ff" stroke="#64748b" d="M234.5,-491C234.5,-491 35.5,-491 35.5,-491 29.5,-491 23.5,-485 23.5,-479 23.5,-479 23.5,-459 23.5,-459 23.5,-453 29.5,-447 35.5,-447 35.5,-447 234.5,-447 234.5,-447 240.5,-447 246.5,-453 246.5,-459 246.5,-459 246.5,-479 246.5,-479 246.5,-485 240.5,-491 234.5,-491" />
+<text text-anchor="middle" x="135" y="-472.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">sawRobotIO1394 + mtsPID</text>
+<text text-anchor="middle" x="135" y="-459.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dVRK MTM / PSM / ECM arms + SUJ</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>hardware-&gt;arms</title>
+<path fill="none" stroke="#dc2626" d="M135,-707.61C135,-707.61 135,-498.14 135,-498.14" />
+<polygon fill="#dc2626" stroke="#dc2626" points="137.45,-498.14 135,-491.14 132.55,-498.14 137.45,-498.14" />
+<polygon fill="#dc2626" stroke="#dc2626" points="132.55,-707.61 135,-714.61 137.45,-707.61 132.55,-707.61" />
+</g>
+
+<g id="node4" class="node">
+<title>xr</title>
+<path fill="#eff6ff" stroke="#64748b" d="M677,-491C677,-491 521,-491 521,-491 515,-491 509,-485 509,-479 509,-479 509,-459 509,-459 509,-453 515,-447 521,-447 521,-447 677,-447 677,-447 683,-447 689,-453 689,-459 689,-459 689,-479 689,-479 689,-485 683,-491 677,-491" />
+<text text-anchor="middle" x="599" y="-472.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">sawOpenXR / mtsOpenXR</text>
+<text text-anchor="middle" x="599" y="-459.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Generic MTMLXR, MTMRXR</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>headset-&gt;xr</title>
+<path fill="none" stroke="#7e22ce" d="M599,-707.61C599,-707.61 599,-498.14 599,-498.14" />
+<polygon fill="#7e22ce" stroke="#7e22ce" points="601.45,-498.14 599,-491.14 596.55,-498.14 601.45,-498.14" />
+<polygon fill="#7e22ce" stroke="#7e22ce" points="596.55,-707.61 599,-714.61 601.45,-707.61 596.55,-707.61" />
+</g>
+
+
+<g id="node5" class="node">
+<title>console</title>
+<path fill="#eff6ff" stroke="#64748b" d="M184,-350.5C184,-350.5 36,-350.5 36,-350.5 30,-350.5 24,-344.5 24,-338.5 24,-338.5 24,-318.5 24,-318.5 24,-312.5 30,-306.5 36,-306.5 36,-306.5 184,-306.5 184,-306.5 190,-306.5 196,-312.5 196,-318.5 196,-318.5 196,-338.5 196,-338.5 196,-344.5 190,-350.5 184,-350.5" />
+<text text-anchor="middle" x="110" y="-331.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dVRK console</text>
+<text text-anchor="middle" x="110" y="-318.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Inputs and pairing (console)</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>arms-&gt;console</title>
+<path fill="none" stroke="#475569" d="M81.33,-446.74C81.33,-446.74 81.33,-357.66 81.33,-357.66" />
+<polygon fill="#475569" stroke="#475569" points="83.78,-357.66 81.33,-350.66 78.88,-357.66 83.78,-357.66" />
+</g>
+
+<g id="node7" class="node">
+<title>teleop</title>
+<path fill="#eff6ff" stroke="#64748b" d="M573,-210C573,-210 419,-210 419,-210 413,-210 407,-204 407,-198 407,-198 407,-178 407,-178 407,-172 413,-166 419,-166 419,-166 573,-166 573,-166 579,-166 585,-172 585,-178 585,-178 585,-198 585,-198 585,-204 579,-210 573,-210" />
+<text text-anchor="middle" x="496" y="-191.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">PSM / ECM teleoperation</text>
+<text text-anchor="middle" x="496" y="-178.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Console or OpenXR pairings</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>arms-&gt;teleop</title>
+<path fill="none" stroke="#475569" d="M221.25,-439.95C221.25,-439.95 221.25,-188 221.25,-188 221.25,-188 399.8,-188 399.8,-188" />
+<polygon fill="#475569" stroke="#475569" points="218.8,-439.95 221.25,-446.95 223.7,-439.95 218.8,-439.95" />
+<polygon fill="#475569" stroke="#475569" points="399.8,-190.45 406.8,-188 399.8,-185.55 399.8,-190.45" />
+</g>
+
+<g id="node6" class="node">
+<title>console_xr</title>
+<path fill="#eff6ff" stroke="#64748b" d="M695,-350.5C695,-350.5 503,-350.5 503,-350.5 497,-350.5 491,-344.5 491,-338.5 491,-338.5 491,-318.5 491,-318.5 491,-312.5 497,-306.5 503,-306.5 503,-306.5 695,-306.5 695,-306.5 701,-306.5 707,-312.5 707,-318.5 707,-318.5 707,-338.5 707,-338.5 707,-344.5 701,-350.5 695,-350.5" />
+<text text-anchor="middle" x="599" y="-331.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dVRK console</text>
+<text text-anchor="middle" x="599" y="-318.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Inputs and pairing (console_openxr)</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>xr-&gt;console_xr</title>
+<path fill="none" stroke="#475569" d="M599,-446.74C599,-446.74 599,-357.66 599,-357.66" />
+<polygon fill="#475569" stroke="#475569" points="601.45,-357.66 599,-350.66 596.55,-357.66 601.45,-357.66" />
+</g>
+
+<g id="edge5" class="edge">
+<title>xr-&gt;teleop</title>
+<path fill="none" stroke="#475569" d="M508.7,-461C487.02,-461 470,-461 470,-461 470,-461 470,-217.34 470,-217.34" />
+<polygon fill="#475569" stroke="#475569" points="472.45,-217.34 470,-210.34 467.55,-217.34 472.45,-217.34" />
+</g>
+
+
+<g id="edge3" class="edge">
+<title>console-&gt;teleop</title>
+<path fill="none" stroke="#475569" d="M196.06,-321C290.23,-321 428,-321 428,-321 428,-321 428,-217.26 428,-217.26" />
+<polygon fill="#475569" stroke="#475569" points="430.45,-217.26 428,-210.26 425.55,-217.26 430.45,-217.26" />
+</g>
+
+<g id="node13" class="node">
+<title>display</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M1295,-350.5C1295,-350.5 1105,-350.5 1105,-350.5 1099,-350.5 1093,-344.5 1093,-338.5 1093,-338.5 1093,-318.5 1093,-318.5 1093,-312.5 1099,-306.5 1105,-306.5 1105,-306.5 1295,-306.5 1295,-306.5 1301,-306.5 1307,-312.5 1307,-318.5 1307,-318.5 1307,-338.5 1307,-338.5 1307,-344.5 1301,-350.5 1295,-350.5" />
+<text text-anchor="middle" x="1200" y="-331.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_console::stereo_display</text>
+<text text-anchor="middle" x="1200" y="-318.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Console overlay; separate windows</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>console-&gt;display</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M138.67,-350.55C138.67,-372.2 138.67,-402 138.67,-402 138.67,-402 1101,-402 1101,-402 1101,-402 1101,-357.55 1101,-357.55" />
+<polygon fill="#475569" stroke="#475569" points="1103.45,-357.55 1101,-350.55 1098.55,-357.55 1103.45,-357.55" />
+</g>
+
+<g id="node15" class="node">
+<title>control_panel</title>
+<path fill="#eff6ff" stroke="#64748b" d="M1664.5,-357C1664.5,-357 1513.5,-357 1513.5,-357 1507.5,-357 1501.5,-351 1501.5,-345 1501.5,-345 1501.5,-312 1501.5,-312 1501.5,-306 1507.5,-300 1513.5,-300 1513.5,-300 1664.5,-300 1664.5,-300 1670.5,-300 1676.5,-306 1676.5,-312 1676.5,-312 1676.5,-345 1676.5,-345 1676.5,-351 1670.5,-357 1664.5,-357" />
+<text text-anchor="middle" x="1589" y="-338.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_console::control_panel</text>
+<text text-anchor="middle" x="1589" y="-325.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Operator controls and status</text>
+<text text-anchor="middle" x="1589" y="-312.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Optional video previews</text>
+</g>
+
+<g id="edge18" class="edge">
+<title>console-&gt;control_panel</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M110,-299.17C110,-299.17 110,-240 110,-240 110,-240 1527.83,-240 1527.83,-240 1527.83,-240 1527.83,-292.52 1527.83,-292.52" />
+<polygon fill="#475569" stroke="#475569" points="107.55,-299.17 110,-306.17 112.45,-299.17 107.55,-299.17" />
+<polygon fill="#475569" stroke="#475569" points="1525.38,-292.52 1527.83,-299.52 1530.28,-292.52 1525.38,-292.52" />
+</g>
+
+<g id="edge6" class="edge">
+<title>console_xr-&gt;teleop</title>
+<path fill="none" stroke="#475569" d="M538,-306.24C538,-306.24 538,-217.16 538,-217.16" />
+<polygon fill="#475569" stroke="#475569" points="540.45,-217.16 538,-210.16 535.55,-217.16 540.45,-217.16" />
+</g>
+
+<g id="node12" class="node">
+<title>display_xr</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M983.5,-350.5C983.5,-350.5 816.5,-350.5 816.5,-350.5 810.5,-350.5 804.5,-344.5 804.5,-338.5 804.5,-338.5 804.5,-318.5 804.5,-318.5 804.5,-312.5 810.5,-306.5 816.5,-306.5 816.5,-306.5 983.5,-306.5 983.5,-306.5 989.5,-306.5 995.5,-312.5 995.5,-318.5 995.5,-318.5 995.5,-338.5 995.5,-338.5 995.5,-344.5 989.5,-350.5 983.5,-350.5" />
+<text text-anchor="middle" x="900" y="-331.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_console::stereo_display</text>
+<text text-anchor="middle" x="900" y="-318.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Console overlay; headless sink</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>console_xr-&gt;display_xr</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M707.24,-328C707.24,-328 797.19,-328 797.19,-328" />
+<polygon fill="#475569" stroke="#475569" points="797.19,-330.45 804.19,-328 797.19,-325.55 797.19,-330.45" />
+</g>
+
+<g id="edge19" class="edge">
+<title>console_xr-&gt;control_panel</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M646,-299.38C646,-299.38 646,-270 646,-270 646,-270 1514.67,-270 1514.67,-270 1514.67,-270 1514.67,-292.94 1514.67,-292.94" />
+<polygon fill="#475569" stroke="#475569" points="643.55,-299.38 646,-306.38 648.45,-299.38 643.55,-299.38" />
+<polygon fill="#475569" stroke="#475569" points="1512.22,-292.94 1514.67,-299.94 1517.12,-292.94 1512.22,-292.94" />
+</g>
+
+<g id="node18" class="node">
+<title>legend</title>
+<text text-anchor="start" x="1037" y="-64.4" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="12.00">Connection legend</text>
+<text text-anchor="start" x="1037" y="-44.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00" fill="#dc2626">━▶</text>
+<text text-anchor="start" x="1060" y="-45" font-family="Arial,Helvetica,sans-serif" font-size="10.00">Physical connection</text>
+<text text-anchor="start" x="1207" y="-44.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00" fill="#15803d">━▶</text>
+<text text-anchor="start" x="1230" y="-45" font-family="Arial,Helvetica,sans-serif" font-size="10.00">GStreamer socket (video)</text>
+<text text-anchor="start" x="1037" y="-25.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00" fill="#475569">┄▶</text>
+<text text-anchor="start" x="1060" y="-26" font-family="Arial,Helvetica,sans-serif" font-size="10.00">ROS 2 communication</text>
+<text text-anchor="start" x="1207" y="-25.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00" fill="#475569">━▶</text>
+<text text-anchor="start" x="1230" y="-26" font-family="Arial,Helvetica,sans-serif" font-size="10.00">Internal component connection</text>
+<text text-anchor="start" x="1037" y="-6.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00" fill="#7e22ce">━▶</text>
+<text text-anchor="start" x="1060" y="-7" font-family="Arial,Helvetica,sans-serif" font-size="10.00">OpenXR runtime interaction</text>
+</g>
+
+
+<g id="node8" class="node">
+<title>camera</title>
+<path fill="#fff7ed" stroke="#64748b" d="M1293.5,-759C1293.5,-759 1106.5,-759 1106.5,-759 1100.5,-759 1094.5,-753 1094.5,-747 1094.5,-747 1094.5,-727 1094.5,-727 1094.5,-721 1100.5,-715 1106.5,-715 1106.5,-715 1293.5,-715 1293.5,-715 1299.5,-715 1305.5,-721 1305.5,-727 1305.5,-727 1305.5,-747 1305.5,-747 1305.5,-753 1299.5,-759 1293.5,-759" />
+<text text-anchor="middle" x="1200" y="-740.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Physical stereo endoscope camera</text>
+<text text-anchor="middle" x="1200" y="-727.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Left and right SDI</text>
+</g>
+
+<g id="node9" class="node">
+<title>source</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M1280.5,-625C1280.5,-625 1119.5,-625 1119.5,-625 1113.5,-625 1107.5,-619 1107.5,-613 1107.5,-613 1107.5,-593 1107.5,-593 1107.5,-587 1113.5,-581 1119.5,-581 1119.5,-581 1280.5,-581 1280.5,-581 1286.5,-581 1292.5,-587 1292.5,-593 1292.5,-593 1292.5,-613 1292.5,-613 1292.5,-619 1286.5,-625 1280.5,-625" />
+<text text-anchor="middle" x="1200" y="-606.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_data::stereo_source</text>
+<text text-anchor="middle" x="1200" y="-593.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">DeckLink capture, pack stereo</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>camera-&gt;source</title>
+<path fill="none" stroke="#dc2626" d="M1200,-714.87C1200,-714.87 1200,-632.16 1200,-632.16" />
+<polygon fill="#dc2626" stroke="#dc2626" points="1202.45,-632.16 1200,-625.16 1197.55,-632.16 1202.45,-632.16" />
+</g>
+
+<g id="node10" class="node">
+<title>alignment_xr</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M975.5,-491C975.5,-491 824.5,-491 824.5,-491 818.5,-491 812.5,-485 812.5,-479 812.5,-479 812.5,-459 812.5,-459 812.5,-453 818.5,-447 824.5,-447 824.5,-447 975.5,-447 975.5,-447 981.5,-447 987.5,-453 987.5,-459 987.5,-459 987.5,-479 987.5,-479 987.5,-485 981.5,-491 975.5,-491" />
+<text text-anchor="middle" x="900" y="-472.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_data::stereo_alignment</text>
+<text text-anchor="middle" x="900" y="-459.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Align stereo eyes (OpenXR)</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>source-&gt;alignment_xr</title>
+<path fill="none" stroke="#15803d" d="M1107.13,-603C1019.03,-603 900,-603 900,-603 900,-603 900,-498.13 900,-498.13" />
+<polygon fill="#15803d" stroke="#15803d" points="902.45,-498.13 900,-491.13 897.55,-498.13 902.45,-498.13" />
+</g>
+
+<g id="node11" class="node">
+<title>alignment</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M1275.5,-491C1275.5,-491 1124.5,-491 1124.5,-491 1118.5,-491 1112.5,-485 1112.5,-479 1112.5,-479 1112.5,-459 1112.5,-459 1112.5,-453 1118.5,-447 1124.5,-447 1124.5,-447 1275.5,-447 1275.5,-447 1281.5,-447 1287.5,-453 1287.5,-459 1287.5,-459 1287.5,-479 1287.5,-479 1287.5,-485 1281.5,-491 1275.5,-491" />
+<text text-anchor="middle" x="1200" y="-472.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">dvrk_data::stereo_alignment</text>
+<text text-anchor="middle" x="1200" y="-459.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Align stereo eyes (HRSV)</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>source-&gt;alignment</title>
+<path fill="none" stroke="#15803d" d="M1200,-580.87C1200,-580.87 1200,-498.16 1200,-498.16" />
+<polygon fill="#15803d" stroke="#15803d" points="1202.45,-498.16 1200,-491.16 1197.55,-498.16 1202.45,-498.16" />
+</g>
+
+<g id="edge20" class="edge">
+<title>source-&gt;control_panel</title>
+<path fill="none" stroke="#15803d" d="M1292.55,-603C1422.01,-603 1641.5,-603 1641.5,-603 1641.5,-603 1641.5,-364.1 1641.5,-364.1" />
+<polygon fill="#15803d" stroke="#15803d" points="1643.95,-364.1 1641.5,-357.1 1639.05,-364.1 1643.95,-364.1" />
+</g>
+
+
+<g id="edge12" class="edge">
+<title>alignment_xr-&gt;display_xr</title>
+<path fill="none" stroke="#15803d" d="M929.17,-446.74C929.17,-446.74 929.17,-357.66 929.17,-357.66" />
+<polygon fill="#15803d" stroke="#15803d" points="931.62,-357.66 929.17,-350.66 926.72,-357.66 931.62,-357.66" />
+</g>
+
+<g id="edge21" class="edge">
+<title>alignment_xr-&gt;control_panel</title>
+<path fill="none" stroke="#15803d" d="M870.83,-446.76C870.83,-435.43 870.83,-424 870.83,-424 870.83,-424 1571.5,-424 1571.5,-424 1571.5,-424 1571.5,-364.15 1571.5,-364.15" />
+<polygon fill="#15803d" stroke="#15803d" points="1573.95,-364.15 1571.5,-357.15 1569.05,-364.15 1573.95,-364.15" />
+</g>
+
+<g id="edge13" class="edge">
+<title>alignment-&gt;display</title>
+<path fill="none" stroke="#15803d" d="M1200,-446.74C1200,-446.74 1200,-357.66 1200,-357.66" />
+<polygon fill="#15803d" stroke="#15803d" points="1202.45,-357.66 1200,-350.66 1197.55,-357.66 1202.45,-357.66" />
+</g>
+
+<g id="edge22" class="edge">
+<title>alignment-&gt;control_panel</title>
+<path fill="none" stroke="#15803d" d="M1287.7,-469C1407.2,-469 1606.5,-469 1606.5,-469 1606.5,-469 1606.5,-364.27 1606.5,-364.27" />
+<polygon fill="#15803d" stroke="#15803d" points="1608.95,-364.27 1606.5,-357.27 1604.05,-364.27 1608.95,-364.27" />
+</g>
+
+<g id="edge17" class="edge">
+<title>display_xr-&gt;xr</title>
+<path fill="none" stroke="#15803d" d="M808.5,-350.76C808.5,-390.38 808.5,-469 808.5,-469 808.5,-469 696.06,-469 696.06,-469" />
+<polygon fill="#15803d" stroke="#15803d" points="696.06,-466.55 689.06,-469 696.06,-471.45 696.06,-466.55" />
+</g>
+
+
+<g id="edge23" class="edge">
+<title>display_xr-&gt;control_panel</title>
+<path fill="none" stroke="#15803d" d="M991.5,-350.5C991.5,-364.11 991.5,-379 991.5,-379 991.5,-379 1536.5,-379 1536.5,-379 1536.5,-379 1536.5,-364.29 1536.5,-364.29" />
+<polygon fill="#15803d" stroke="#15803d" points="1538.95,-364.29 1536.5,-357.29 1534.05,-364.29 1538.95,-364.29" />
+</g>
+
+<g id="node14" class="node">
+<title>viewer</title>
+<path fill="#f0fdfa" stroke="#64748b" d="M1258.5,-210C1258.5,-210 1141.5,-210 1141.5,-210 1135.5,-210 1129.5,-204 1129.5,-198 1129.5,-198 1129.5,-178 1129.5,-178 1129.5,-172 1135.5,-166 1141.5,-166 1141.5,-166 1258.5,-166 1258.5,-166 1264.5,-166 1270.5,-172 1270.5,-178 1270.5,-178 1270.5,-198 1270.5,-198 1270.5,-204 1264.5,-210 1258.5,-210" />
+<text text-anchor="middle" x="1200" y="-191.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Physical HRSV</text>
+<text text-anchor="middle" x="1200" y="-178.4" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Left and right displays</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>display-&gt;viewer</title>
+<path fill="none" stroke="#dc2626" d="M1200,-306.24C1200,-306.24 1200,-217.16 1200,-217.16" />
+<polygon fill="#dc2626" stroke="#dc2626" points="1202.45,-217.16 1200,-210.16 1197.55,-217.16 1202.45,-217.16" />
+</g>
+
+<g id="edge24" class="edge">
+<title>display-&gt;control_panel</title>
+<path fill="none" stroke="#15803d" d="M1307.07,-317C1307.07,-317 1494.24,-317 1494.24,-317" />
+<polygon fill="#15803d" stroke="#15803d" points="1494.24,-319.45 1501.24,-317 1494.24,-314.55 1494.24,-319.45" />
+</g>
+
+
+<g id="node16" class="node">
+<title>touchscreen</title>
+<path fill="#fff7ed" stroke="#64748b" d="M1625,-206C1625,-206 1553,-206 1553,-206 1547,-206 1541,-200 1541,-194 1541,-194 1541,-182 1541,-182 1541,-176 1547,-170 1553,-170 1553,-170 1625,-170 1625,-170 1631,-170 1637,-176 1637,-182 1637,-182 1637,-194 1637,-194 1637,-200 1631,-206 1625,-206" />
+<text text-anchor="middle" x="1589" y="-184.9" font-family="Arial,Helvetica,sans-serif" font-size="12.00">Touch screen</text>
+</g>
+
+<g id="edge25" class="edge">
+<title>control_panel-&gt;touchscreen</title>
+<path fill="none" stroke="#dc2626" d="M1589,-299.73C1589,-299.73 1589,-213.04 1589,-213.04" />
+<polygon fill="#dc2626" stroke="#dc2626" points="1591.45,-213.04 1589,-206.04 1586.55,-213.04 1591.45,-213.04" />
+</g>
+
+
+
+
+
+<g class="edge-label" data-edge="hardware-&gt;arms" transform="translate(34.000 7.495)"><rect x="67.0" y="-617.87" width="68.0" height="15.0" fill="white" fill-opacity="1" stroke="#dc2626" stroke-width="1" /><text text-anchor="start" x="69" y="-607.37" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#dc2626">UDP, FireWire</text>
+</g><g class="edge-label" data-edge="headset-&gt;xr" transform="translate(37.000 18.495)"><rect x="525.0" y="-639.87" width="74.0" height="37.0" fill="white" fill-opacity="1" stroke="#7e22ce" stroke-width="1" /><text text-anchor="start" x="527" y="-629.37" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#7e22ce">OpenXR poses,</text>
+<text text-anchor="start" x="546" y="-618.37" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#7e22ce">actions</text>
+<text text-anchor="start" x="533" y="-607.37" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#7e22ce">Stereo layers</text>
+</g><g class="edge-label" data-edge="arms-&gt;console" transform="translate(29.000 13.000)"><rect x="23.33" y="-428.2" width="58.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="35.33" y="-418.2" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Pedals,</text>
+<text text-anchor="start" x="25.33" y="-407.2" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">head sensor</text>
+</g><g class="edge-label" data-edge="arms-&gt;teleop" transform="translate(48.000 13.000)"><rect x="125.25" y="-250.7" width="96.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="140.25" y="-240.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Master, patient</text>
+<text text-anchor="start" x="127.25" y="-229.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">state and commands</text>
+</g><g class="edge-label" data-edge="xr-&gt;console_xr" transform="translate(40.500 13.000)"><rect x="518.0" y="-428.2" width="81.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="520.5" y="-418.2" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Presence, clutch,</text>
+<text text-anchor="start" x="542.5" y="-407.2" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">camera</text>
+</g><g class="edge-label" data-edge="xr-&gt;teleop" transform="translate(39.500 -0.480)"><rect x="391.0" y="-384.52" width="79.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="393.5" y="-374.52" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Controller poses,</text>
+<text text-anchor="start" x="413.5" y="-363.52" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">grippers</text>
+</g><g class="edge-label" data-edge="console-&gt;teleop" transform="translate(35.000 13.000)"><rect x="293.9" y="-347.0" width="70.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="295.9" y="-337" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Enable, clutch,</text>
+<text text-anchor="start" x="312.4" y="-326" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">camera</text>
+</g><g class="edge-label" data-edge="console-&gt;display" transform="translate(98.340 -13.000)"><rect x="548.33" y="-402.0" width="68.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" stroke-dasharray="5,2" /><text text-anchor="start" x="566.83" y="-392" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">ROS 2</text>
+<text text-anchor="start" x="550.33" y="-381" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">console status</text>
+</g><g class="edge-label" data-edge="console-&gt;control_panel" transform="translate(43.000 13.000)"><rect x="729.59" y="-266.0" width="86.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" stroke-dasharray="5,2" /><text text-anchor="start" x="757.09" y="-256" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">ROS 2</text>
+<text text-anchor="start" x="731.59" y="-245" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">commands, status</text>
+</g><g class="edge-label" data-edge="console_xr-&gt;teleop" transform="translate(35.000 13.000)"><rect x="468.0" y="-287.7" width="70.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" /><text text-anchor="start" x="470" y="-277.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">Enable, clutch,</text>
+<text text-anchor="start" x="486.5" y="-266.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">camera</text>
+</g><g class="edge-label" data-edge="console_xr-&gt;display_xr" transform="translate(-17.005 -13.000)"><rect x="735.22" y="-328.0" width="68.0" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" stroke-dasharray="5,2" /><text text-anchor="start" x="753.72" y="-318" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">ROS 2</text>
+<text text-anchor="start" x="737.22" y="-307" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">console status</text>
+</g><g class="edge-label" data-edge="console_xr-&gt;control_panel" transform="translate(43.005 13.000)"><rect x="991.11" y="-296.0" width="85.99999999999989" height="26.0" fill="white" fill-opacity="1" stroke="#475569" stroke-width="1" stroke-dasharray="5,2" /><text text-anchor="start" x="1018.61" y="-286" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">ROS 2</text>
+<text text-anchor="start" x="993.11" y="-275" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#475569">commands, status</text>
+</g><g class="edge-label" data-edge="camera-&gt;source" transform="translate(27.000 7.505)"><rect x="1146.0" y="-688.52" width="54.0" height="15.0" fill="white" fill-opacity="1" stroke="#dc2626" stroke-width="1" /><text text-anchor="start" x="1148" y="-678.02" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#dc2626">SDI, HDMI</text>
+</g><g class="edge-label" data-edge="source-&gt;alignment_xr" transform="translate(16.500 7.500)"><rect x="918.13" y="-618.0" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="920.63" y="-607.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="source-&gt;alignment" transform="translate(16.500 7.505)"><rect x="1167.0" y="-554.52" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1169.5" y="-544.02" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="source-&gt;control_panel" transform="translate(16.495 7.500)"><rect x="1553.48" y="-618.0" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1555.98" y="-607.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="alignment_xr-&gt;display_xr" transform="translate(16.500 7.500)"><rect x="896.17" y="-417.2" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="898.67" y="-406.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="alignment_xr-&gt;control_panel" transform="translate(16.500 7.500)"><rect x="1206.71" y="-439.0" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1209.21" y="-428.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="alignment-&gt;display" transform="translate(16.500 7.500)"><rect x="1167.0" y="-417.2" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1169.5" y="-406.7" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="alignment-&gt;control_panel" transform="translate(16.495 7.500)"><rect x="1466.47" y="-484.0" width="33.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1468.97" y="-473.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo</text>
+</g><g class="edge-label" data-edge="display_xr-&gt;xr" transform="translate(34.000 39.340)"><rect x="740.5" y="-481.1" width="68.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="742.5" y="-470.6" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo overlay</text>
+</g><g class="edge-label" data-edge="display_xr-&gt;control_panel" transform="translate(33.995 7.500)"><rect x="1189.11" y="-394.0" width="68.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1191.11" y="-383.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo overlay</text>
+</g><g class="edge-label" data-edge="display-&gt;viewer" transform="translate(25.000 7.500)"><rect x="1150.0" y="-276.7" width="50.0" height="15.0" fill="white" fill-opacity="1" stroke="#dc2626" stroke-width="1" /><text text-anchor="start" x="1152" y="-266.2" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#dc2626">DP, HDMI</text>
+</g><g class="edge-label" data-edge="display-&gt;control_panel" transform="translate(34.005 7.500)"><rect x="1332.65" y="-332.0" width="68.0" height="15.0" fill="white" fill-opacity="1" stroke="#15803d" stroke-width="1" /><text text-anchor="start" x="1334.65" y="-321.5" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#15803d">Stereo overlay</text>
+</g><g class="edge-label" data-edge="control_panel-&gt;touchscreen" transform="translate(25.000 7.495)"><rect x="1539.0" y="-271.38" width="50.0" height="15.0" fill="white" fill-opacity="1" stroke="#dc2626" stroke-width="1" /><text text-anchor="start" x="1541" y="-260.88" font-family="Arial,Helvetica,sans-serif" font-size="10.00" fill="#dc2626">DP, HDMI</text>
+</g></g>
+</svg>
